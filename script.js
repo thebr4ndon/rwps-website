@@ -48,6 +48,6 @@ form.addEventListener("submit", (event) => {
 
   const subject = encodeURIComponent("River Wild Property Services Quote Request");
   const body = lines.map(encodeURIComponent).join("%0D%0A");
-  window.location.href = `mailto:contact@rwp-llc.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:contact@rwp-llc.org?subject=${subject}&body=${body}`;
   note.textContent = "Your email app should open with the quote request details.";
 });
