@@ -3,8 +3,8 @@ const HOST = "rwp-llc.org";
 const ORIGIN = "https://" + HOST;
 const SERVICES = new Set(["Property monitoring","Drive-by property check","Exterior walk-around check","Comprehensive property check","Lawn mowing and outdoor maintenance","Property cleanup","Brush cutting and field mowing","Driveway grading and gravel spreading","Trail maintenance","Stump grinding (availability inquiry)","Custom tractor work","Arrival or departure service","Custom property services"]);
 const FREQUENCIES = new Set(["One-time visit","Weekly","Biweekly","Twice monthly","Monthly","Seasonal plan","Not sure yet"]);
-const FIELDS = { name: 100, email: 254, phone: 40, location: 250, services: 100, frequency: 50, details: 2000 };
-const REQUIRED = ["name", "email", "location", "services", "frequency"];
+const FIELDS = { name: 100, email: 254, phone: 40, location: 250, frequency: 50, details: 2000 };
+const REQUIRED = ["name", "email", "location", "frequency"];
 const BODY_LIMIT = 16384;
 const VALID_EMAIL = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
@@ -36,7 +36,7 @@ function validate(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
   if (typeof data.website !== "string" || data.website !== "") return null;
   if (typeof data.token !== "string" || !data.token.length || data.token.length > 2048) return null;
-  if (Object.keys(data).some(k => !(k === "token" || k === "website" || Object.hasOwn(FIELDS,k)))) return null;
+  if (Object.keys(data).some(k => !(k === "token" || k === "website" || k === "services" || Object.hasOwn(FIELDS,k)))) return null;
   const clean = {};
   for (const [field, limit] of Object.entries(FIELDS)) {
     if (typeof data[field] !== "string" || data[field].length > limit) return null;
@@ -45,7 +45,9 @@ function validate(data) {
     if (field !== "details" && /[\r\n]/.test(clean[field])) return null;
   }
   if (REQUIRED.some(field => !clean[field])) return null;
-  if (!VALID_EMAIL.test(clean.email) || !SERVICES.has(clean.services) || !FREQUENCIES.has(clean.frequency)) return null;
+  if (!Array.isArray(data.services) || data.services.length < 1 || data.services.length > SERVICES.size || new Set(data.services).size !== data.services.length || data.services.some(s => typeof s !== "string" || !SERVICES.has(s))) return null;
+  clean.services = data.services;
+  if (!VALID_EMAIL.test(clean.email) || !FREQUENCIES.has(clean.frequency)) return null;
   return clean;
 }
 async function verify(token, ip, env, fetcher) {
@@ -81,7 +83,7 @@ export async function handle(request, env, fetcher = fetch) {
       "", "Name: " + clean.name, "Email: " + clean.email,
       "Phone: " + (clean.phone || "Not provided"),
       "Property location: " + clean.location,
-      "Services requested: " + clean.services,
+      "Services requested: " + clean.services.join(", "),
       "Preferred visit frequency: " + clean.frequency,
       "", "Additional details:", clean.details || "Not provided"
     ].join("\n");
