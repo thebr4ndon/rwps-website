@@ -637,13 +637,6 @@ textarea:focus {
 /* Recurring care plans, concise service cards, and standalone detail pages. */
 html { scroll-padding-top: 90px; }
 
-.plan-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.plan-card .button { margin-top: auto; }
-.plan-card p { margin-bottom: 24px; }
 .plan-details {
   margin-top: 28px;
   border: 1px solid var(--line);
@@ -675,3 +668,11 @@ html { scroll-padding-top: 90px; }
 
 .quote-trap { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .quote-form button:disabled { opacity:.65; cursor:not-allowed; }
+
+/* One compact care-plan selector, stacked on narrow screens. */
+.care-plan-card { margin-top: 0; }
+.care-plan-selector { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; margin: 16px 0 22px; }
+.care-plan-selector label { display: block; font-weight: 800; margin-bottom: 6px; }
+.care-plan-selector select { min-width: 0; min-height: 48px; }
+.care-plan-divider { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+@media (max-width: 620px) { .care-plan-selector { grid-template-columns: minmax(0, 1fr); } .care-plan-selector .button { width: 100%; } }
