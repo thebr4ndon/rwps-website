@@ -672,3 +672,6 @@ html { scroll-padding-top: 90px; }
 .button.outline { color: var(--pine); border-color: var(--pine); background: transparent; }
 .button.outline:hover { background: #eef2e8; }
 .detail-page .notice + .button { margin-top: 24px; }
+
+.quote-trap { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.quote-form button:disabled { opacity:.65; cursor:not-allowed; }
