@@ -673,3 +673,13 @@ html { scroll-padding-top: 90px; }
 .care-plan-selector select { min-width: 0; min-height: 48px; }
 .care-plan-divider { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 @media (max-width: 620px) { .care-plan-selector { grid-template-columns: minmax(0, 1fr); } .care-plan-selector .button { width: 100%; } }
+
+/* Multiple services: native checkboxes grouped in a mobile-friendly checklist. */
+.quote-services { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.quote-services legend { color: var(--ink); font-weight: 800; padding: 0 6px; }
+.quote-services p { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.92rem; }
+.service-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 10px; }
+.quote-form .service-option { display: flex; flex-wrap: nowrap; align-items: center; gap: 9px; font-weight: 600; padding: 8px 5px; min-height: 42px; cursor: pointer; border-radius: 6px; }
+.quote-form .service-option:hover { background: #eef2e8; }
+.quote-form .service-option input { width: 20px; height: 20px; flex: 0 0 20px; padding: 0; margin: 0; accent-color: var(--pine); }
+@media (max-width: 620px) { .service-options { grid-template-columns: 1fr; } }
