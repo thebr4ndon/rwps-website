@@ -8,7 +8,7 @@
       name="description"
       content="Family-owned recurring cabin and property checks, outdoor maintenance, and tractor services based in Crystal Falls, Michigan."
     >
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261228-care">
   </head>
   <body>
     <header class="site-header" data-header>
@@ -77,27 +77,21 @@
           <h2>Regular property checks, even when you are away.</h2>
           <p>Based in Crystal Falls, our family-owned business helps seasonal homeowners and cabin owners stay informed with scheduled visits to their Upper Peninsula properties.</p>
         </div>
-        <div class="check-grid">
-          <article class="check-card plan-card">
-            <span class="badge">1 visit per month</span>
-            <h3>Monthly Care</h3>
-            <p>A regular exterior check for owners who want a periodic update on their property.</p>
-            <a class="button primary" href="#quote" data-plan-frequency="Monthly">Request Monthly Care</a>
-          </article>
-          <article class="check-card featured plan-card">
-            <span class="badge">2 visits per month</span>
-            <h3>Twice-Monthly Care</h3>
-            <p>More frequent observations and photo updates throughout the month.</p>
-            <a class="button primary" href="#quote" data-plan-frequency="Twice monthly">Request Twice-Monthly Care</a>
-          </article>
-          <article class="check-card plan-card">
-            <span class="badge">1 visit per week</span>
-            <h3>Weekly Care</h3>
-            <p>Scheduled weekly check-ins for owners who prefer more frequent updates.</p>
-            <a class="button primary" href="#quote" data-plan-frequency="Weekly">Request Weekly Care</a>
-          </article>
-        </div>
-        <div class="plan-details">
+        <div class="plan-details care-plan-card">
+          <h3>Choose your visit frequency</h3>
+          <p>Each plan includes the same scheduled exterior check and photo update. Choose how often you'd like us to visit.</p>
+          <div class="care-plan-selector">
+            <div>
+              <label for="care-frequency">Visit frequency</label>
+              <select id="care-frequency" name="care-frequency">
+                <option value="Monthly">Monthly (1 visit per month)</option>
+                <option value="Twice monthly">Twice monthly (2 visits per month)</option>
+                <option value="Weekly">Weekly (1 visit per week)</option>
+              </select>
+            </div>
+            <a class="button primary" href="#quote" data-care-quote>Request a Quote</a>
+          </div>
+          <hr class="care-plan-divider">
           <h3>What is included in a scheduled exterior visit?</h3>
           <ul>
             <li>Visual observations of accessible exterior areas, doors, windows, and rooflines</li>
@@ -312,6 +306,6 @@
       </p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261228-care"></script>
   </body>
 </html>
