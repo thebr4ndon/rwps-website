@@ -69,13 +69,13 @@ if (form) {
         script.onerror = reject;
         document.head.appendChild(script);
       });
-      window.turnstile.ready(() => {
-        widgetId = window.turnstile.render(form.querySelector("[data-turnstile]"), {
-          sitekey:siteKey, action:"quote", size:"flexible",
-          callback: (value) => { token=value; submit.disabled=sending; if (!sending && note.textContent.startsWith("Preparing")) note.textContent=""; },
-          "expired-callback": () => {if (!sending) resetVerification();},
-          "error-callback": () => {token="";submit.disabled=true;note.textContent="Verification could not load. Please refresh or contact us directly.";}
-        });
+      // The dynamically inserted script has already fired onload. Calling ready() with an async script throws.
+      if (!window.turnstile?.render) throw new Error("verification unavailable");
+      widgetId = window.turnstile.render(form.querySelector("[data-turnstile]"), {
+        sitekey:siteKey, action:"quote", size:"flexible",
+        callback: (value) => { token=value; submit.disabled=sending; if (!sending && note.textContent.startsWith("Preparing")) note.textContent=""; },
+        "expired-callback": () => {if (!sending) resetVerification();},
+        "error-callback": () => {token="";submit.disabled=true;note.textContent="Verification could not load. Please refresh or contact us directly.";}
       });
     } catch {
       note.textContent="The online quote form is temporarily unavailable. Please email or call us directly.";
