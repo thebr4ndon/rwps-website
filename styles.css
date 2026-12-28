@@ -633,3 +633,42 @@ textarea:focus {
     padding-right: 18px;
   }
 }
+
+/* Recurring care plans, concise service cards, and standalone detail pages. */
+html { scroll-padding-top: 90px; }
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.plan-card .button { margin-top: auto; }
+.plan-card p { margin-bottom: 24px; }
+.plan-details {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--paper-strong);
+}
+.plan-details p, .plan-details li { color: var(--ink-soft); }
+.plan-details a { color: var(--pine); font-weight: 800; }
+.service-overview .service-card { min-height: 0; }
+.service-overview .button { align-self: stretch; margin-top: auto; }
+
+.detail-page .site-header {
+  color: var(--ink);
+  background: rgba(251, 250, 245, 0.98);
+  box-shadow: 0 10px 30px rgba(23, 33, 27, 0.08);
+}
+.detail-page .site-nav a:hover { background: #eef2e8; }
+.detail-back {
+  padding: 112px clamp(20px, 5vw, 72px) 0;
+  color: var(--pine);
+  font-weight: 800;
+}
+.detail-page main > .section { padding-top: 32px; }
+.detail-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.button.outline { color: var(--pine); border-color: var(--pine); background: transparent; }
+.button.outline:hover { background: #eef2e8; }
+.detail-page .notice + .button { margin-top: 24px; }
