@@ -19,3 +19,8 @@ https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
 https://developers.cloudflare.com/workers/configuration/routing/routes/
 
 Test: node quote-worker/test.mjs (uses local synthetic requests and mock email/CAPTCHA only).
+
+## Deployment checkpoint — 2026-12-28
+- Created isolated `river-wild-quote` Worker in Business Sites account; active code version `8ff6e48a` before disabling workers.dev. The Turnstile widget is named `River Wild quote form`, restricted to `rwp-llc.org`, managed mode, pre-clearance off. Production secret encrypted; preview variables unset.
+- Cloudflare Free only sends to verified destination addresses. The only added destination is `contact@rwp-llc.org`, pending owner confirmation. `QUOTE_FROM=quotes@riverwildpropertiesllc.workers.dev` (no root MX or DMARC changes); QUOTE_RATE namespace `26012281`, 5 attempts/60 seconds. Dashboard Email Service binding exposes only variable name, not sender/recipient restrictions; fixed recipient in reviewed code and free-plan verified-recipient restriction are enforced. For future Wrangler deployment, example config specifies tighter binding restrictions; do not expand recipients.
+- Narrow fail-closed HTTPS quote route exists; workers.dev production and previews disabled. GET 200, missing Origin POST 403, malformed POST with correct Origin 400, PUT 405; homepage 200 with 13 service checkboxes, Notes health 200. Public frontend remains mailto until verification and receipt testing. `direct-quote-email-release` based on main commit `67033e2cab040fa067f05bca73f94a08f0004292`, tip `6e29a823619b394e40df0bb60b74d9f2f171695f`, changes only index.html, script.js, styles.css. No inbox receipt tested yet. No secrets in this repository.
