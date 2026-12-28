@@ -33,30 +33,63 @@ if (form) {
     });
   });
 
-  form.addEventListener("submit", (event) => {
-  event.preventDefault();
+  const submit = form.querySelector('button[type="submit"]');
+  let widgetId = null;
+  let token = "";
+  let sending = false;
+  const resetVerification = () => {
+    token = "";
+    submit.disabled = true;
+    if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+  };
 
-  const data = new FormData(form);
-  const lines = [
-    "River Wild Property Services Quote Request",
-    "",
-    "Contact Information",
-    "Name: " + data.get("name"),
-    "Email: " + data.get("email"),
-    "Phone: " + (data.get("phone") || "Not provided"),
-    "",
-    "Property Details",
-    "Property location: " + data.get("location"),
-    "Services requested: " + data.get("services"),
-    "Preferred visit frequency: " + data.get("frequency"),
-    "",
-    "Additional Details",
-    data.get("details") || "Not provided"
-  ];
+  async function initializeQuoteForm() {
+    try {
+      const config = await fetch("/api/quote", {cache:"no-store", credentials:"same-origin"});
+      if (!config.ok) throw new Error("unavailable");
+      const {siteKey} = await config.json();
+      if (!siteKey) throw new Error("unavailable");
+      await new Promise((resolve,reject) => {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+      window.turnstile.ready(() => {
+        widgetId = window.turnstile.render(form.querySelector("[data-turnstile]"), {
+          sitekey:siteKey, action:"quote", size:"flexible",
+          callback: (value) => { token=value; submit.disabled=sending; if (!sending && note.textContent.startsWith("Preparing")) note.textContent=""; },
+          "expired-callback": () => {if (!sending) resetVerification();},
+          "error-callback": () => {token="";submit.disabled=true;note.textContent="Verification could not load. Please refresh or contact us directly.";}
+        });
+      });
+    } catch {
+      note.textContent="The online quote form is temporarily unavailable. Please email or call us directly.";
+    }
+  }
 
-  const subject = encodeURIComponent("River Wild Property Services Quote Request");
-  const body = lines.map(encodeURIComponent).join("%0D%0A");
-  window.location.href = `mailto:contact@rwp-llc.org?subject=${subject}&body=${body}`;
-  note.textContent = "Your email app should open with the quote request details.";
-});
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (sending || !token) {note.textContent="Please wait for verification to complete."; return;}
+    sending=true;submit.disabled=true;
+    note.textContent="Sending your request…";
+    const data = new FormData(form);
+    const payload = Object.fromEntries(["name","email","phone","location","services","frequency","details","website"].map(k=>[k,String(data.get(k) || "")]));
+    payload.token=token;
+    try {
+      const response = await fetch("/api/quote", {method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(payload)});
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error(result.error || "Unable to send your request.");
+      form.reset();
+      note.textContent="Thank you! Your quote request has been sent. We'll be in touch.";
+    } catch (error) {
+      note.textContent=error.message && error.message !== "Failed to fetch" ? error.message : "Unable to send your request. Please try again or contact us directly.";
+    } finally {
+      sending=false;
+      resetVerification();
+    }
+  });
+  initializeQuoteForm();
 }
