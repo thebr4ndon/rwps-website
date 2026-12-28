@@ -232,22 +232,22 @@
           </p>
         </div>
 
-        <form class="quote-form" data-quote-form>
+        <form class="quote-form" data-quote-form method="post" action="/api/quote">
           <label>
             Name
-            <input name="name" autocomplete="name" required>
+            <input name="name" maxlength="100" autocomplete="name" required>
           </label>
           <label>
             Email
-            <input name="email" type="email" autocomplete="email" required>
+            <input name="email" maxlength="254" type="email" autocomplete="email" required>
           </label>
           <label>
             Phone
-            <input name="phone" type="tel" autocomplete="tel">
+            <input name="phone" maxlength="40" type="tel" autocomplete="tel">
           </label>
           <label>
             Property location
-            <input name="location" required>
+            <input name="location" maxlength="250" required>
           </label>
           <label>
             Services requested
@@ -282,11 +282,17 @@
           </label>
           <label class="full">
             Additional details
-            <textarea name="details" rows="5"></textarea>
+            <textarea name="details" maxlength="2000" rows="5"></textarea>
           </label>
-          <button class="button primary full" type="submit">Request My Quote</button>
-          <p class="email-note full">* Clicking this button will generate an email from your email client.</p>
-          <p class="form-note" data-form-note></p>
+          <div class="quote-trap" aria-hidden="true">
+            <label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="full" data-turnstile></div>
+          <button class="button primary full" type="submit" disabled>Request My Quote</button>
+          <p class="email-note full">Your contact and property details will be sent to River Wild Property Services for your quote. Please do not include access codes or payment details.</p>
+          <p class="form-note" data-form-note role="status" aria-live="polite">Preparing secure quote form…</p>
+          <p class="email-note full">Need help? <a href="mailto:contact@rwp-llc.org">Email us directly</a> or <a href="tel:+19062212448">call (906) 221-2448</a>.</p>
+          <noscript><p class="full">Online requests require JavaScript. Please contact us directly using the email address or phone number above.</p></noscript>
         </form>
       </section>
     </main>
