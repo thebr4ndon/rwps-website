@@ -1,7 +1,7 @@
 import {handle} from "./worker.mjs";
 
 import assert from "node:assert/strict";
-const template = {name:"Test only",email:"customer@example.com",phone:"",location:"Synthetic property",services:"Property monitoring",frequency:"Twice monthly",details:"Synthetic quote; no real customer.",website:"",token:"test"};
+const template = {name:"Test only",email:"customer@example.com",phone:"",location:"Synthetic property",services:["Property monitoring","Trail maintenance"],frequency:"Twice monthly",details:"Synthetic quote; no real customer.",website:"",token:"test"};
 const messages=[]; let challenge={success:true,hostname:"rwp-llc.org",action:"quote"};
 const fetcher=async (url,req)=>{assert.equal(url,"https://challenges.cloudflare.com/turnstile/v0/siteverify"); assert.equal(JSON.parse(req.body).secret,"fake-secret"); return Response.json(challenge)};
 const env={EMAIL:{send:async msg=>{messages.push(msg);return {messageId:"fake-id"}}},QUOTE_RATE:{limit:async()=>({success:true})},TURNSTILE_SECRET:"fake-secret",TURNSTILE_SITE_KEY:"public-test",QUOTE_FROM:"quotes@example.com"};
@@ -13,6 +13,11 @@ assert.equal((await run(template)).status,200);
 assert.equal(messages.length,1);
 assert.equal(messages[0].to,"contact@rwp-llc.org");assert.equal(messages[0].replyTo,"customer@example.com");
 assert.match(messages[0].text,/Twice monthly/);
+assert.match(messages[0].text,/Services requested: Property monitoring, Trail maintenance/);
+assert.equal((await run({...template,services:[]})).status,400);
+assert.equal((await run({...template,services:["Invalid field"]})).status,400);
+assert.equal((await run({...template,services:["Property monitoring","Property monitoring"]})).status,400);
+assert.equal((await run({...template,services:"Property monitoring"})).status,400);
 assert.equal((await run({...template,to:"outsider@example.com"})).status,400);
 assert.equal((await run({...template,email:"a@example.com\r\nBcc: other@example.com"})).status,400);
 assert.equal((await run({...template,website:"spam"})).status,400);
@@ -27,4 +32,4 @@ challenge={success:true,hostname:"rwp-llc.org",action:"wrong"};assert.equal((awa
 challenge={success:true,hostname:"rwp-llc.org",action:"quote"};assert.equal((await run(template,{}, {...env,EMAIL:{send:async()=>{throw new Error("test failure")}}})).status,503);
 assert.equal((await run(template,{}, {...env,TURNSTILE_SECRET:null})).status,503);
 assert.equal(messages.length,1);
-console.log("17 request/config/email safety checks passed; mock mail only.");
+console.log("21 request/config/email safety checks passed; mock mail only.");
