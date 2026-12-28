@@ -666,6 +666,9 @@ html { scroll-padding-top: 90px; }
 .button.outline:hover { background: #eef2e8; }
 .detail-page .notice + .button { margin-top: 24px; }
 
+.quote-trap { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.quote-form button:disabled { opacity:.65; cursor:not-allowed; }
+
 /* One compact care-plan selector, stacked on narrow screens. */
 .care-plan-card { margin-top: 0; }
 .care-plan-selector { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; margin: 16px 0 22px; }
