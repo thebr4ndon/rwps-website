@@ -26,12 +26,14 @@ nav.addEventListener("click", (event) => {
 });
 
 if (form) {
-  document.querySelectorAll("[data-plan-frequency]").forEach((link) => {
-    link.addEventListener("click", () => {
+  const careFrequency = document.querySelector("#care-frequency");
+  const careQuote = document.querySelector("[data-care-quote]");
+  if (careFrequency && careQuote) {
+    careQuote.addEventListener("click", () => {
       form.elements.services.value = "Property monitoring";
-      form.elements.frequency.value = link.dataset.planFrequency;
+      form.elements.frequency.value = careFrequency.value;
     });
-  });
+  }
 
   const submit = form.querySelector('button[type="submit"]');
   let widgetId = null;
