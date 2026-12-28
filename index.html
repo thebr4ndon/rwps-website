@@ -8,7 +8,7 @@
       name="description"
       content="Family-owned recurring cabin and property checks, outdoor maintenance, and tractor services based in Crystal Falls, Michigan."
     >
-    <link rel="stylesheet" href="styles.css?v=20261228-care">
+    <link rel="stylesheet" href="styles.css?v=20261228-multi">
   </head>
   <body>
     <header class="site-header" data-header>
@@ -243,26 +243,26 @@
             Property location
             <input name="location" required>
           </label>
-          <label>
-            Services requested
-            <select name="services" required>
-              <option value="">Select a service</option>
-              <option>Property monitoring</option>
-              <option>Drive-by property check</option>
-              <option>Exterior walk-around check</option>
-              <option>Comprehensive property check</option>
-              <option>Lawn mowing and outdoor maintenance</option>
-              <option>Property cleanup</option>
-              <option>Brush cutting and field mowing</option>
-              <option>Driveway grading and gravel spreading</option>
-              <option>Trail maintenance</option>
-              <option>Stump grinding (availability inquiry)</option>
-              <option>Custom tractor work</option>
-              <option>Arrival or departure service</option>
-              <option>Custom property services</option>
-            </select>
-          </label>
-          <label>
+          <fieldset class="quote-services full" aria-describedby="services-help">
+            <legend>Services requested</legend>
+            <p id="services-help">Select one or more services.</p>
+            <div class="service-options">
+              <label class="service-option"><input type="checkbox" name="services" value="Property monitoring"><span>Property monitoring</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Drive-by property check"><span>Drive-by property check</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Exterior walk-around check"><span>Exterior walk-around check</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Comprehensive property check"><span>Comprehensive property check</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Lawn mowing and outdoor maintenance"><span>Lawn mowing and outdoor maintenance</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Property cleanup"><span>Property cleanup</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Brush cutting and field mowing"><span>Brush cutting and field mowing</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Driveway grading and gravel spreading"><span>Driveway grading and gravel spreading</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Trail maintenance"><span>Trail maintenance</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Stump grinding (availability inquiry)"><span>Stump grinding (availability inquiry)</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Custom tractor work"><span>Custom tractor work</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Arrival or departure service"><span>Arrival or departure service</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Custom property services"><span>Custom property services</span></label>
+            </div>
+          </fieldset>
+          <label class="full">
             Preferred visit frequency
             <select name="frequency">
               <option>One-time visit</option>
@@ -300,6 +300,6 @@
       </p>
     </footer>
 
-    <script src="script.js?v=20261228-care"></script>
+    <script src="script.js?v=20261228-multi"></script>
   </body>
 </html>
