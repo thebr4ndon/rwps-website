@@ -26,17 +26,28 @@ nav.addEventListener("click", (event) => {
 });
 
 if (form) {
+  const serviceChoices = [...form.querySelectorAll('input[name="services"]')];
+  function validateServices() {
+    const selected = serviceChoices.some(box => box.checked);
+    if (serviceChoices[0]) serviceChoices[0].setCustomValidity(selected ? "" : "Please select at least one service.");
+    return selected;
+  }
+  serviceChoices.forEach(box => box.addEventListener("change", validateServices));
+  validateServices();
   const careFrequency = document.querySelector("#care-frequency");
   const careQuote = document.querySelector("[data-care-quote]");
   if (careFrequency && careQuote) {
     careQuote.addEventListener("click", () => {
-      form.elements.services.value = "Property monitoring";
+      const monitoring = serviceChoices.find(box => box.value === "Property monitoring");
+      if (monitoring) monitoring.checked = true;
+      validateServices();
       form.elements.frequency.value = careFrequency.value;
     });
   }
 
   form.addEventListener("submit", (event) => {
   event.preventDefault();
+  if (!validateServices()) { form.reportValidity(); return; }
 
   const data = new FormData(form);
   const lines = [
@@ -49,7 +60,7 @@ if (form) {
     "",
     "Property Details",
     "Property location: " + data.get("location"),
-    "Services requested: " + data.get("services"),
+    "Services requested: " + data.getAll("services").join(", "),
     "Preferred visit frequency: " + data.get("frequency"),
     "",
     "Additional Details",
