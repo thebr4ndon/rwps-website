@@ -25,7 +25,15 @@ nav.addEventListener("click", (event) => {
   document.body.classList.remove("nav-open");
 });
 
-form.addEventListener("submit", (event) => {
+if (form) {
+  document.querySelectorAll("[data-plan-frequency]").forEach((link) => {
+    link.addEventListener("click", () => {
+      form.elements.services.value = "Property monitoring";
+      form.elements.frequency.value = link.dataset.planFrequency;
+    });
+  });
+
+  form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const data = new FormData(form);
@@ -51,3 +59,4 @@ form.addEventListener("submit", (event) => {
   window.location.href = `mailto:contact@rwp-llc.org?subject=${subject}&body=${body}`;
   note.textContent = "Your email app should open with the quote request details.";
 });
+}
